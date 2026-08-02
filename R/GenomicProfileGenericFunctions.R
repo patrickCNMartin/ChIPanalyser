@@ -987,6 +987,9 @@ searchSites <- function(
 
     if (is(predictedProfile, "list") &
         any(grepl("lambda", names(predictedProfile)))) {
+        name <- names(predictedProfile)
+        name <- gsub("lambda", "l", name)
+        name <- gsub("boundMolecules", "N", name)
         stepSize <- unique(width(predictedProfile[[1]][[1]]))
         loci <- unique(unlist(GRangesList(lapply(predictedProfile[[1]], function(x) {
             return(GRanges(
@@ -996,14 +999,11 @@ searchSites <- function(
         }))))
 
         loci <- rep(loci, length(predictedProfile))
-
         predictedProfile <- .internalUnlist(predictedProfile)
         predictedProfile <- lapply(predictedProfile, function(x) {
             return(x$ChIP)
         })
-        names <- names(predictedProfile)
-        names <- gsub("lambda", "l", names)
-        names <- gsub("boundMolecules", "N", names)
+        
         # warning("No Parameter Combination selected - We will just plot everything",immediate.=TRUE)
     } else if (is(predictedProfile, "list") &
         any(!grepl("lambda", names(predictedProfile)))) {
@@ -1017,7 +1017,7 @@ searchSites <- function(
         predictedProfile <- lapply(predictedProfile, function(x) {
             return(x$ChIP)
         })
-        names <- "Predicted Profile"
+        name <- "Predicted Profile"
     } else if (is(predictedProfile, "GRanges")) {
         stepSize <- unique(width(predictedProfile))
         loci <- GRanges(
@@ -1025,12 +1025,12 @@ searchSites <- function(
             ranges = IRanges(start(predictedProfile)[1], end(predictedProfile)[length(predictedProfile)])
         )
         predictedProfiles <- list(predictedProfile$ChIP)
-        names <- "Predicted Profile"
+        name <- "Predicted Profile"
     } else {
         stop("Oops Somthing went wrong. We are not sure what your are parsing to predictedProfile")
     }
     # building loci from predicted
-    return(list("loci" = loci, "predictedProfile" = predictedProfile, "stepSize" = stepSize, "names" = names))
+    return(list("loci" = loci, "predictedProfile" = predictedProfile, "stepSize" = stepSize, "names" = name))
 }
 
 

@@ -149,8 +149,7 @@ plotOccupancyProfile(predictedProfile=chipProfile,
     chromatinState = Access,
     occupancy = Occupancy,
     geneRef = geneRef,
-    colCS = c("red","blue"),
-    densityGR = 60)
+    colCS = c("red","blue"))
 
 
 }
