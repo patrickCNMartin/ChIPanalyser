@@ -141,8 +141,7 @@ chipProfile <- computeChIPProfile(loci = top,
 plotOccupancyProfile(predictedProfile=chipProfile,
     ChIPScore = chip,
     chromatinState = Access,
-    occupancy = Occupancy,
-    geneRef =geneRef)
+    occupancy = Occupancy)
 
 plotOccupancyProfile(predictedProfile=chipProfile,
     ChIPScore = chip,

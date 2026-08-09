@@ -199,13 +199,13 @@ plotOccupancyProfile <- function(
         param$mar <- c(6, 8, 4, 20)
     } else if (legend & !cs & gof) {
         param$xpd <- TRUE
-        param$mar <- c(6, 8, 4, 10)
+        param$mar <- c(6, 8, 4, 12)
     } else if (legend & !cs & !gof) {
         param$xpd <- TRUE
-        param$mar <- c(6, 2, 4, 10)
+        param$mar <- c(6, 2, 4, 12)
     } else if (legend & !cs & geneRef) {
         param$xpd <- TRUE
-        param$mar <- c(6, 8, 4, 10)
+        param$mar <- c(6, 8, 4, 12)
     }
     ## Expanding ylim to have space for geneRef and/or CS
     if (cs & geneRef) {
@@ -524,9 +524,10 @@ plotOccupancyProfile <- function(
   param
 ) {
     leg <- list()
+    y <- ifelse(length(predNames)>1,0.5,0.65)
     leg$pred <- list(
         "x" = param$xlim[2],
-        "y" = 0.65,
+        "y" = y,
         "legend" = predNames,
         "col" = predCols,
         "fill" = NA,
