@@ -1096,6 +1096,7 @@ searchSites <- function(
     } else {
         stop("Oops Somthing went wrong. We are not sure what your are parsing to predictedProfile")
     }
+    return(goodnessOfFit)
 }
 
 .what.is.chromatinState <- function(cs, lociLocal) {

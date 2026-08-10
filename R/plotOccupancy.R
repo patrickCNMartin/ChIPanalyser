@@ -14,6 +14,10 @@ plotOccupancyProfile <- function(
   overlay = FALSE,
   ...
 ) {
+    ## Restoring the graphical parameters we change on exit
+    oldPar <- par(c("mar", "xpd"))
+    on.exit(par(oldPar))
+
     ## First we check that all objects contain what they need to contain
     ### handling paramter checks and building up object for plotting
     buffer <- .what.is.predictedProfile(predictedProfile)
@@ -194,18 +198,25 @@ plotOccupancyProfile <- function(
     param <- list()
 
     ## Expanding if legened needs to be added
-    if (legend & cs & gof) {
+    ## mar[2] is widened when something is drawn left of xlim[1] (GoF text or
+    ## the geneRef key) and mar[4] when the chromatin state key is drawn right
+    ## of xlim[2]. Every branch must set xpd and mar: par(mar = NULL) is a
+    ## silent no-op, so a missing branch leaves the legend clipped away.
+    if (legend & cs & (gof | geneRef)) {
         param$xpd <- TRUE
         param$mar <- c(6, 8, 4, 20)
-    } else if (legend & !cs & gof) {
+    } else if (legend & cs & !gof & !geneRef) {
+        param$xpd <- TRUE
+        param$mar <- c(6, 2, 4, 20)
+    } else if (legend & !cs & (gof | geneRef)) {
         param$xpd <- TRUE
         param$mar <- c(6, 8, 4, 12)
-    } else if (legend & !cs & !gof) {
+    } else if (legend & !cs & !gof & !geneRef) {
         param$xpd <- TRUE
         param$mar <- c(6, 2, 4, 12)
-    } else if (legend & !cs & geneRef) {
-        param$xpd <- TRUE
-        param$mar <- c(6, 8, 4, 12)
+    } else {
+        param$xpd <- FALSE
+        param$mar <- c(5, 4, 4, 2)
     }
     ## Expanding ylim to have space for geneRef and/or CS
     if (cs & geneRef) {
@@ -240,7 +251,7 @@ plotOccupancyProfile <- function(
     # Dispatch ChIPcolor
     param$colChIP <- ifelse(any(names(graph) == "colChIP"), graph$colChIP, "#999999")
     # Dispatch occup color
-    param$colOccup <- ifelse(any(names(graph) == "colOccup"), graph$colChIP, "#56B4E9")
+    param$colOccup <- ifelse(any(names(graph) == "colOccup"), graph$colOccup, "#56B4E9")
     # Dispatch CS color
     if (any(names(graph) == "colCS")) {
         param$colCS <- graph$colCS
