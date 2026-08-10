@@ -13,3 +13,4 @@
 ^GA_ChIPanalyser\.tex$
 ^ChIPanalyser_files$
 ^GA_ChIPanalyser_files$
+^\.DS_Store$
